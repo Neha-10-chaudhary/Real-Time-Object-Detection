@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Object Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Real-Time Object Detection</h1>
+        <p>Point your webcam at objects to see AI detection in action!</p>
+        
+        <div class="video-container">
+            <img src="{{ url_for('video_feed') }}" id="videoFeed" alt="Live Object Detection">
+        </div>
+        
+        <div class="controls">
+            <button onclick="toggleDetection()" id="toggleBtn">Start Detection</button>
+            <button onclick="takeSnapshot()">Take Snapshot</button>
+        </div>
+        
+        <div class="stats">
+            <h3>Detection Statistics</h3>
+            <div id="objectCount">Objects detected: 0</div>
+            <div id="fpsCounter">FPS: --</div>
+        </div>
+        
+        <div class="snapshots" id="snapshotsContainer">
+            <h3>Captured Snapshots</h3>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
